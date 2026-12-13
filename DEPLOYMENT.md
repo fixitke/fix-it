@@ -8,7 +8,7 @@ This project is deployed in three parts: the React frontend on Vercel, the NestJ
 | --- | --- | --- |
 | Frontend (`frontend/`) | Vercel | https://fix-it-brown.vercel.app/ |
 | API (`backend/`) | Render | https://fix-it-nh7n.onrender.com/api |
-| Database | _[TEAMMATE: provider, e.g. Render Postgres or Neon]_ | private |
+| Database | _Render | private |
 
 Both services deploy from the `main` branch, so the live app always matches the repository.
 
