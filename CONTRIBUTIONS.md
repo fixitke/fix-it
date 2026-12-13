@@ -18,12 +18,13 @@ One entry per team member. Each person writes their own entry, in their own word
 - Admin login, a protected dashboard route, and the dashboard (status counts, reports by category, status changes)
 - Loading, error and empty states, including a note that explains the server's slow first load
 - Deployed the frontend on Vercel, wrote the README and added the screenshots
+-Ran unit tests alongside Claude code
 
 **What I worked on with others**
 - Agreed the API contract (endpoints and JSON shapes) with my teammate on day 1 and built against it
 - Tested the frontend against the real API and reported mismatches
 
-**How I used AI assistance:** I used AI in debugging the front end.
+**How I used AI assistance:** I used AI in debugging the front end and running unit tests.
 
 **What I learned / what was hard:** CORS between two deployed apps and connecting backend with front end was a little difficult  but with some youtube videos I was able to do it.
 ---
