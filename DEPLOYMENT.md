@@ -2,12 +2,12 @@
 
 This project is deployed in three parts: the React frontend on Vercel, the NestJS API on Render, and a PostgreSQL database.
 
-> Folder names: this repo uses `backend/` for the API (`api/` in the course brief) and `frontend/` for the client (`client/` in the brief).
+> Folder names: this repo uses `api/` for the API (`api/` in the course brief) and `client/` for the client (`client/` in the brief).
 
 | Part | Platform | URL |
 | --- | --- | --- |
-| Frontend (`frontend/`) | Vercel | https://fix-it-brown.vercel.app/ |
-| API (`backend/`) | Render | https://fix-it-nh7n.onrender.com/api |
+| Frontend (`client/`) | Vercel | https://fix-it-brown.vercel.app/ |
+| API (`api/`) | Render | https://fix-it-nh7n.onrender.com/api |
 | Database | _Render | private |
 
 Both services deploy from the `main` branch, so the live app always matches the repository.
@@ -20,7 +20,7 @@ Both services deploy from the `main` branch, so the live app always matches the 
 
 1. Pushed the latest code to the `main` branch on GitHub.
 2. In Vercel, chose **Add New > Project** and imported the `fix-it` repository.
-3. Set **Root Directory** to `frontend` (the repo also contains `backend/`). Vercel detected the Vite framework, with build command `npm run build` and output directory `dist`.
+3. Set **Root Directory** to `client` (the repo also contains `api/`). Vercel detected the Vite framework, with build command `npm run build` and output directory `dist`.
 4. Added the environment variable before the first deploy:
    - `VITE_API_URL` = `https://fix-it-nh7n.onrender.com/api`
 5. Clicked **Deploy**, then sent the live address to the backend developer so it could be allowed by CORS (see below).
@@ -30,10 +30,10 @@ Both services deploy from the `main` branch, so the live app always matches the 
 | Issue | Cause | Fix |
 | --- | --- | --- |
 | Site would call `localhost` instead of the live API | Vite reads `VITE_API_URL` at build time, so a variable added after the build has no effect | Set the variable before deploying, and redeploy whenever it changes |
-| Refreshing a page like `/reports/3` returned a 404 | A single-page app has only one real HTML file, and the host did not know about client-side routes | Added `frontend/vercel.json` (rewrite everything to `index.html`) and `frontend/public/_redirects` for Netlify |
+| Refreshing a page like `/reports/3` returned a 404 | A single-page app has only one real HTML file, and the host did not know about client-side routes | Added `client/vercel.json` (rewrite everything to `index.html`) and `client/public/_redirects` for Netlify |
 | Browser blocked every API request from the live site | The API only allowed requests from addresses listed in `FRONTEND_URL` | Backend developer added the Vercel address to `FRONTEND_URL` on Render (no trailing slash) and redeployed |
 | First page load looked broken | Render's free tier sleeps after 15 minutes without visitors, so the first request takes 30 to 50 seconds | Added a loading note that explains the server is waking up after 4 seconds. Open the site a couple of minutes before a demo |
-| `.env` file was committed by mistake | The Vite template's `.gitignore` did not ignore `.env` | Removed it from tracking (`git rm --cached`), added `.env` to `frontend/.gitignore`, confirmed `backend/.env` was never committed. It only held the local API address, so no secrets were exposed |
+| `.env` file was committed by mistake | The Vite template's `.gitignore` did not ignore `.env` | Removed it from tracking (`git rm --cached`), added `.env` to `client/.gitignore`, confirmed `api/.env` was never committed. It only held the local API address, so no secrets were exposed |
 
 ---
 
@@ -41,7 +41,7 @@ Both services deploy from the `main` branch, so the live app always matches the 
 
 ### Steps taken
 
-1. Created a Render **Web Service** from the `fix-it` repository, root directory `backend`, branch `main`.
+1. Created a Render **Web Service** from the `fix-it` repository, root directory `api`, branch `main`.
 2. Build command: _[fill in, e.g. install dependencies, `npx prisma generate`, `npm run build`]_
 3. Start command: _[fill in, e.g. run migrations with `npx prisma migrate deploy`, then `npm run start:prod`]_
 4. Created the PostgreSQL database and set `DATABASE_URL` to its connection string.

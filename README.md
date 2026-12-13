@@ -37,8 +37,8 @@ A community issue reporting platform. Residents report problems such as burst pi
 
 ```
 fix-it/
-  backend/    NestJS API, Prisma schema, migrations and seed script
-  frontend/   React app
+  api/    NestJS API, Prisma schema, migrations and seed script
+  client/   React app
 ```
 
 ## API
@@ -66,12 +66,12 @@ You need Node.js and a running PostgreSQL.
 ### 1. Backend
 
 ```bash
-cd backend
+cd api
 npm install
 cp .env.example .env      # on Windows PowerShell: copy .env.example .env
 ```
 
-Edit `backend/.env`:
+Edit `api/.env`:
 
 | Variable | Meaning |
 | --- | --- |
@@ -95,17 +95,17 @@ Running the seed again is safe. It resets the admin password to the one in `.env
 ### 2. Frontend
 
 ```bash
-cd frontend
+cd client
 npm install
 cp .env.example .env      # on Windows PowerShell: copy .env.example .env
 npm run dev               # http://localhost:5173
 ```
 
-`frontend/.env` holds one variable, `VITE_API_URL`. Locally it is `http://localhost:3000/api`.
+`client/.env` holds one variable, `VITE_API_URL`. Locally it is `http://localhost:3000/api`.
 
 ## Deployment notes
 
-- **Frontend (Vercel):** root directory `frontend`, and set `VITE_API_URL` to the live API address ending in `/api`. Redeploy after changing it, because Vite reads it at build time.
+- **Frontend (Vercel):** root directory `client`, and set `VITE_API_URL` to the live API address ending in `/api`. Redeploy after changing it, because Vite reads it at build time.
 - **Backend (Render):** set `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, a strong `ADMIN_PASSWORD`, and `FRONTEND_URL` set to the live frontend address with no trailing slash. Without `FRONTEND_URL` the browser blocks the frontend's requests.
 - Never commit `.env` files. Only the `.env.example` files are tracked.
 
