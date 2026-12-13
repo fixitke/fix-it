@@ -122,6 +122,9 @@ npm run dev               # http://localhost:5173
 ### Admin dashboard
 ![Admin dashboard with status controls](screenshots/dashboard.png)
 
+### Presentation video
+https://docs.google.com/videos/d/1cXvXNWo8pXAuFCSq4xit4CqCK9EjIkY151EqRcfcY0Y/play?usp=sharing
+
 
 ## Team
 
